@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Design de sobrancelhas e micropigmentação com visagismo e mapeamento facial. Sete Lagoas, Belo Horizonte e região.">
+<meta name="theme-color" content="#FFFDFD">
+<meta name="format-detection" content="telephone=no">
+<title>Bárbara Gomes — Design de Sobrancelhas &amp; Micropigmentação</title>
+<link rel="icon" href="barbara-frente.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<style>
+:root{
+  --bg:#FFFDFD; --blush:#FFF6F8; --rose-light:#FCE8EE;
+  --quartz:#E89BAE; --rose:#D46A84; --rose-deep:#B84A67;
+  --ink:#3A262D; --ink-soft:#6E5A62; --line:#EAD3DA;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --r:16px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;min-height:100vh;min-height:100dvh}
+img,video,canvas{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+section{padding:84px 6vw;position:relative}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4vw,3.25rem);margin-bottom:20px}
+h3{font-size:1.6rem;margin-bottom:10px}
+p{color:var(--ink-soft)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--rose);flex-shrink:0}
+.lead{font-size:1.05rem;max-width:560px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:64px}
+.section-head p{max-width:420px}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:.92rem;text-decoration:none;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);cursor:pointer;border:1px solid transparent;font-family:var(--sans);white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn-primary{background:var(--rose-deep);color:#fff}
+.btn-primary:hover{background:#9E3B56;transform:translateY(-1px)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose-deep)}
+.btn-sm{padding:11px 20px;font-size:.85rem}
+.btn:focus-visible,.link-focus:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* Cabeçalho */
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px 6vw;transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease)}
+header.top.scrolled{background:rgba(255,253,253,.97);box-shadow:0 1px 0 var(--line);padding:14px 6vw}
+@supports ((-webkit-backdrop-filter:blur(10px)) or (backdrop-filter:blur(10px))){
+  header.top.scrolled{background:rgba(255,253,253,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+.brand{font-family:var(--serif);font-size:1.45rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--rose-deep);font-weight:500}
+nav.menu{display:flex;align-items:center;gap:30px}
+nav.menu a{text-decoration:none;font-size:.88rem;color:var(--ink-soft);transition:color .3s}
+nav.menu a:hover{color:var(--rose-deep)}
+nav.menu .btn{color:#fff;padding:11px 20px;font-size:.85rem}
+nav.menu .btn:hover{color:#fff}
+@media(max-width:860px){nav.menu a:not(.btn){display:none}}
+
+/* Progresso */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--rose);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+
+/* Hero */
+#hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding-top:140px;overflow:hidden;background:transparent}
+#scene{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;background:transparent}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;width:100%;max-width:1200px;margin:0 auto}
+.hero-text .eyebrow{margin-bottom:26px}
+.hero h1{font-size:clamp(2.8rem,5.6vw,4.9rem);margin-bottom:24px;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--rose-deep)}
+.hero .lead{margin-bottom:40px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:46px;padding-top:28px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft)}
+.hero-meta b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--ink);font-weight:500}
+.hero-visual{perspective:1400px;position:relative}
+.hero-visual .frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 40px 80px -40px rgba(120,50,70,.35);transform-style:preserve-3d;transition:transform .5s var(--ease);-webkit-animation:frame-in 1.4s var(--ease) backwards;animation:frame-in 1.4s var(--ease) backwards;background:var(--rose-light)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+@-webkit-keyframes frame-in{from{opacity:0;-webkit-transform:translateY(24px) rotateX(10deg);transform:translateY(24px) rotateX(10deg)}to{opacity:1;-webkit-transform:none;transform:none}}
+@keyframes frame-in{from{opacity:0;transform:translateY(24px) rotateX(10deg)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-visual .frame{aspect-ratio:4/3.6}
+}
+
+/* Revelação (só com JS ativo; sem JS o conteúdo aparece) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* Faixa de confiança */
+.trust{padding:34px 6vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,253,253,.85)}
+@supports ((-webkit-backdrop-filter:blur(6px)) or (backdrop-filter:blur(6px))){
+  .trust{background:rgba(255,253,253,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+.trust .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px 40px;font-size:.85rem;color:var(--ink-soft)}
+.trust span{display:flex;align-items:center;gap:10px}
+.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--quartz);flex-shrink:0}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:.9fr 1fr;gap:96px;align-items:center}
+.about-photo{position:relative;background:linear-gradient(170deg,var(--blush),var(--rose-light));border-radius:24px;overflow:hidden;aspect-ratio:4/4.6;min-height:420px;display:flex;align-items:center;justify-content:center}
+.about-3d{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.about-photo img{position:relative;z-index:2;width:78%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:20px;margin:0 auto;box-shadow:0 40px 70px -30px rgba(120,50,70,.45);border:6px solid #fff}
+.points{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
+.points li{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.points .n{font-family:var(--serif);font-size:1.1rem;color:var(--rose-deep)}
+.points b{display:block;font-weight:600;font-size:.98rem;margin-bottom:4px}
+.points span{font-size:.92rem;color:var(--ink-soft)}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:56px}.about-photo{min-height:0}}
+
+/* Serviços */
+.services-bg{background:rgba(255,246,248,.6)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.service{padding:40px 30px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;transition:background .5s var(--ease)}
+.service:hover{background:#fff}
+.service .num{font-family:var(--serif);font-size:1rem;color:var(--rose-deep);margin-bottom:34px;display:block}
+.service .tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.service h3{font-size:1.5rem;margin-bottom:14px}
+.service p{font-size:.92rem;margin-bottom:32px;flex:1}
+.service .link{font-size:.88rem;font-weight:600;color:var(--rose-deep);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:gap .35s var(--ease)}
+.service .link:hover{gap:14px}
+@media(max-width:1000px){.services{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.services{grid-template-columns:1fr}}
+
+/* Resultados */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);cursor:pointer;transition:all .3s var(--ease)}
+.filter-btn:hover{border-color:var(--rose);color:var(--rose-deep)}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.result{margin:0}
+.result .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--rose-light);height:auto}
+.result img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.result:hover img{transform:scale(1.04)}
+.result.hide{display:none}
+.note{margin-top:36px;font-size:.84rem;color:var(--ink-soft);max-width:640px}
+@media(max-width:900px){.results{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.results{grid-template-columns:1fr}}
+
+/* Processo */
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.video-card{border-radius:var(--r);overflow:hidden;background:var(--rose-light);aspect-ratio:16/9;position:sticky;top:120px}
+.video-card video{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 38px 64px;border-left:1px solid var(--line);margin-left:16px}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:-17px;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-family:var(--serif);font-size:.95rem;color:var(--rose-deep);display:flex;align-items:center;justify-content:center}
+.steps h3{font-size:1.35rem;margin-bottom:6px}
+.steps p{font-size:.93rem}
+@media(max-width:900px){.process-grid{grid-template-columns:1fr;gap:56px}.video-card{position:relative;top:0}}
+
+.care{margin-top:72px;border-top:1px solid var(--line)}
+.care summary,.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-size:1.5rem;padding:24px 0}
+.care summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.care summary::marker,.faq summary::marker{content:""}
+.care summary::after,.faq summary::after{content:"";width:10px;height:10px;border-right:1.5px solid var(--rose-deep);border-bottom:1.5px solid var(--rose-deep);-webkit-transform:rotate(45deg);transform:rotate(45deg);transition:transform .4s var(--ease);flex-shrink:0;margin-right:6px}
+.care[open] summary::after,.faq details[open] summary::after{-webkit-transform:rotate(-135deg);transform:rotate(-135deg)}
+.care-body{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:0 0 32px}
+@media(max-width:700px){.care-body{grid-template-columns:1fr}}
+.care-body h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;margin-bottom:14px}
+.care-body ul{list-style:none;display:grid;gap:10px;font-size:.92rem;color:var(--ink-soft)}
+.care-body li{padding-left:18px;position:relative}
+.care-body li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--rose)}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:96px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-size:1.25rem}
+.faq details p{padding:0 40px 26px 0;font-size:.95rem}
+@media(max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:48px}}
+
+/* Contato */
+.contact{background:var(--ink);color:#fff;border-radius:28px;margin:0 6vw;padding:96px 6vw;position:relative;overflow:hidden}
+.contact h2{color:#fff}
+.contact p{color:rgba(255,255,255,.72)}
+.contact .eyebrow{color:var(--quartz)}
+.contact .eyebrow::before{background:var(--quartz)}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:end}
+.contact-list{list-style:none;display:grid;gap:18px;font-size:.95rem}
+.contact-list li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.contact-list span{color:rgba(255,255,255,.55);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.contact-list a{color:#fff;text-decoration:none;word-break:break-word}
+.contact-list a:hover{color:var(--quartz)}
+.contact .btn-primary{background:var(--quartz);color:var(--ink)}
+.contact .btn-primary:hover{background:#F2B6C5}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px}.contact{margin:0 4vw;padding:72px 7vw}}
+
+footer{padding:28px 6vw 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:.84rem;color:var(--ink-soft)}
+footer .brand{font-size:1.2rem}
+
+/* Textura sutil de fundo */
+body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .3  0 0 0 0 .4  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* WhatsApp flutuante */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--rose-deep);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -12px rgba(184,74,103,.7);transition:transform .35s var(--ease)}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float svg{width:26px;height:26px;fill:#fff}
+@media(max-width:560px){.wa-float{right:16px;bottom:16px;width:54px;height:54px}}
+
+/* Canvas de fundo (criado pelo JS quando WebGL existe) */
+#bgShader{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+
+/* Movimento reduzido: sem animações e sem vídeo automático */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{-webkit-animation:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+/* Sem JavaScript: tudo visível */
+noscript .reveal{opacity:1}
+</style>
+</head>
+<body>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+<div id="progress"></div>
+
+<header class="top" id="top">
+  <a href="#hero" class="brand">Bárbara <span>Gomes</span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#processo">Processo</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#contato" class="btn btn-primary btn-sm" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento.">Solicitar orçamento</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow reveal in">Sete Lagoas, Belo Horizonte e região</div>
+      <h1 class="reveal in d1">Sobrancelhas e lábios com <em>naturalidade</em> e precisão.</h1>
+      <p class="lead reveal in d2">Design de sobrancelhas e micropigmentação com visagismo e mapeamento facial. Cada atendimento é pensado para realçar o seu rosto, sem perder a sua identidade.</p>
+      <div class="cta-row reveal in d3">
+        <a href="#contato" class="btn btn-primary" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento.">Solicitar orçamento no WhatsApp</a>
+        <a href="#servicos" class="btn btn-outline">Conhecer serviços</a>
+      </div>
+      <div class="hero-meta reveal in d3">
+        <div><b>Visagismo</b>avaliação personalizada</div>
+        <div><b>Biossegurança</b>materiais descartáveis</div>
+        <div><b>Atendimento</b>Sete Lagoas e BH</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame" id="heroFrame">
+        <img src="hero-sobrancelha.jpg" width="800" height="880" alt="Sobrancelha com design natural e aparência preenchida">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa de confiança -->
+<div class="trust">
+  <div class="wrap">
+    <span>Atendimento personalizado</span>
+    <span>Mapeamento facial</span>
+    <span>Biossegurança em cada etapa</span>
+    <span>Resultados naturais</span>
+  </div>
+</div>
+
+<!-- Sobre -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="about-photo">
+      <canvas id="aboutScene" class="about-3d" aria-hidden="true"></canvas>
+      <img src="barbara-frente.jpg" width="591" height="790" alt="Bárbara Gomes, especialista em design de sobrancelhas e micropigmentação">
+    </div>
+    <div>
+      <div class="eyebrow reveal">Sobre a especialista</div>
+      <h2 class="reveal d1">Visagismo e técnica para um resultado que parece seu.</h2>
+      <p class="lead reveal d1">Começo entendendo seu rosto, seu estilo e sua rotina. Só então indico o que combina com você, com medidas, simetria e cor escolhidas em conjunto.</p>
+      <ul class="points reveal d2">
+        <li><span class="n">01</span><div><b>Atendimento personalizado</b><span>Uma avaliação individual antes de qualquer procedimento.</span></div></li>
+        <li><span class="n">02</span><div><b>Mapeamento facial</b><span>Medidas e simetria guiam o desenho, sem fórmulas prontas.</span></div></li>
+        <li><span class="n">03</span><div><b>Biossegurança</b><span>Materiais descartáveis e protocolos de higiene em todo atendimento.</span></div></li>
+        <li><span class="n">04</span><div><b>Resultados naturais</b><span>O objetivo é realçar a sua beleza, não mudar quem você é.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Serviços -->
+<section id="servicos" class="services-bg">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Serviços</div>
+        <h2>Sobrancelhas e lábios, com técnica e delicadeza.</h2>
+      </div>
+      <p class="lead">Escolha o serviço e fale direto no WhatsApp. Sua mensagem já vai com o serviço preenchido.</p>
+    </div>
+    <div class="services">
+      <article class="service reveal">
+        <span class="num">01</span>
+        <div class="tag">Sobrancelhas</div>
+        <h3>Design personalizado</h3>
+        <p>Desenho sob medida com mapeamento facial, com ou sem henna ou coloração.</p>
+        <a href="#" class="link" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento para Design de Sobrancelhas Personalizado (com ou sem henna/coloração).">Solicitar orçamento →</a>
+      </article>
+      <article class="service reveal d1">
+        <span class="num">02</span>
+        <div class="tag">Sobrancelhas</div>
+        <h3>Brow lamination</h3>
+        <p>Fios alinhados e organizados, para um efeito preenchido e uniforme.</p>
+        <a href="#" class="link" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento para Brow Lamination / Alinhamento.">Solicitar orçamento →</a>
+      </article>
+      <article class="service reveal d2">
+        <span class="num">03</span>
+        <div class="tag">Sobrancelhas</div>
+        <h3>Micropigmentação</h3>
+        <p>Fio a fio, shadow ou híbrida, escolhida pelo seu tipo de pele e pelo seu objetivo.</p>
+        <a href="#" class="link" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento para Micropigmentação de Sobrancelhas (fio a fio, shadow ou híbrida).">Solicitar orçamento →</a>
+      </article>
+      <article class="service reveal d3">
+        <span class="num">04</span>
+        <div class="tag">Lábios</div>
+        <h3>Micropigmentação labial</h3>
+        <p>Revitalização com efeito saudável, neutralização e definição suave do contorno.</p>
+        <a href="#" class="link" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento para Micropigmentação Labial / Revitalização de Lábios.">Solicitar orçamento →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Resultados -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Resultados</div>
+        <h2>Trabalhos realizados no studio.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar resultados">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="filter-btn" data-filter="sobrancelhas" aria-pressed="false">Sobrancelhas</button>
+        <button class="filter-btn" data-filter="labios" aria-pressed="false">Lábios</button>
+      </div>
+    </div>
+    <div class="results">
+      <figure class="result reveal" data-cat="sobrancelhas">
+        <div class="ph"><img src="hero-sobrancelha.jpg" alt="Sobrancelha com design natural" loading="lazy" decoding="async"></div>
+      </figure>
+      <figure class="result reveal d1" data-cat="sobrancelhas">
+        <div class="ph"><img src="olhar.jpg" alt="Sobrancelhas e cílios com design harmonioso" loading="lazy" decoding="async"></div>
+      </figure>
+      <figure class="result reveal d2" data-cat="labios">
+        <div class="ph"><img src="labios.jpg" alt="Micropigmentação labial com efeito saudável" loading="lazy" decoding="async"></div>
+      </figure>
+    </div>
+    <p class="note">Os resultados variam conforme o tipo de pele, a cicatrização e os cuidados de cada pessoa. A avaliação define o que é possível no seu caso.</p>
+  </div>
+</section>
+
+<!-- Processo -->
+<section id="processo" class="services-bg">
+  <div class="wrap">
+    <div class="process-grid">
+      <div class="video-card reveal">
+        <video id="techVideo" src="design-sobrancelha.mp4" poster="design-sobrancelha-capa.jpg" muted loop playsinline preload="metadata" aria-label="Técnica de design de sobrancelhas"></video>
+      </div>
+      <div>
+        <div class="eyebrow reveal">Processo</div>
+        <h2 class="reveal d1">Do primeiro contato ao retoque.</h2>
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Avaliação e visagismo</h3>
+            <p>Entendemos seu rosto, seu estilo e o resultado que você procura.</p>
+          </li>
+          <li class="reveal d1">
+            <h3>Mapeamento e escolha de cor</h3>
+            <p>Medidas e simetria guiam o desenho, e a cor é escolhida com você.</p>
+          </li>
+          <li class="reveal d2">
+            <h3>Procedimento</h3>
+            <p>Execução com biossegurança, conforto e explicações em cada etapa.</p>
+          </li>
+          <li class="reveal d3">
+            <h3>Retoque e acompanhamento</h3>
+            <p>Revisão após a cicatrização para ajustar o resultado final.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <details class="care reveal">
+      <summary>Cuidados pré e pós-procedimento</summary>
+      <div class="care-body">
+        <div>
+          <h4>Sobrancelhas</h4>
+          <ul>
+            <li>Evite depilação, pinça e procedimentos químicos na região nos dias antes.</li>
+            <li>Evite exposição solar intensa e suor excessivo nos primeiros dias.</li>
+            <li>Não esfregue, não descasque e não use cremes de ação forte na área.</li>
+            <li>Siga as orientações específicas passadas na sua avaliação.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Lábios</h4>
+          <ul>
+            <li>Evite ácidos e esfoliantes sobre os lábios antes do procedimento.</li>
+            <li>Hidrate bem e use protetor labial indicado após o procedimento.</li>
+            <li>Evite beijos intensos e não morda ou puxe a região durante a cicatrização.</li>
+            <li>Siga as orientações específicas passadas na sua avaliação.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Dúvidas frequentes</div>
+      <h2>Respostas diretas.</h2>
+      <p class="lead">Se a sua dúvida não estiver aqui, chame no WhatsApp.</p>
+    </div>
+    <div class="faq reveal d1">
+      <details>
+        <summary>O procedimento dói?</summary>
+        <p>Costuma causar desconforto leve, e é possível usar anestésico tópico. A sensibilidade varia de pessoa para pessoa e é conversada antes do atendimento.</p>
+      </details>
+      <details>
+        <summary>Como é a cicatrização?</summary>
+        <p>Na maioria dos casos há uma fase de descamação e aparência mais intensa no início, que se estabiliza com o tempo. Os cuidados passados no atendimento fazem diferença.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo dura?</summary>
+        <p>A durabilidade depende do tipo de pele, do procedimento e dos cuidados de cada pessoa. Na avaliação é possível estimar o que esperar no seu caso.</p>
+      </details>
+      <details>
+        <summary>Preciso fazer retoque?</summary>
+        <p>Em geral, sim. O retoque após a cicatrização ajusta cor e definição para o resultado final. A necessidade e o intervalo são definidos caso a caso.</p>
+      </details>
+      <details>
+        <summary>Vocês atendem em Sete Lagoas, Belo Horizonte e região?</summary>
+        <p>Sim. O atendimento é feito em Sete Lagoas e também em Belo Horizonte e região. Chame no WhatsApp para confirmar o local do seu atendimento.</p>
+      </details>
+      <details>
+        <summary>Quem não pode fazer o procedimento?</summary>
+        <p>Algumas condições de saúde, a gestação, o uso de certos medicamentos e tratamentos recentes na região podem contraindicar o procedimento. Por isso, a avaliação prévia é indispensável.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section id="contato" style="padding:0 0 24px">
+  <div class="contact reveal">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Orçamento</div>
+        <h2>Vamos desenhar o seu olhar?</h2>
+        <p class="lead" style="margin-bottom:34px">Chame no WhatsApp para solicitar um orçamento personalizado. Conte o serviço que você procura e agendamos a sua avaliação.</p>
+        <a href="#" class="btn btn-primary" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento.">Chamar no WhatsApp</a>
+      </div>
+      <ul class="contact-list">
+        <li><span>WhatsApp</span><a href="https://w.app/fptahn" target="_blank" rel="noopener">w.app/fptahn</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/studiobarbaragomes/" target="_blank" rel="noopener">@studiobarbaragomes</a></li>
+        <li><span>Atendimento</span><span style="text-transform:none;letter-spacing:0;font-size:.95rem;color:#fff">Sete Lagoas, BH e região</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="brand">Bárbara <span>Gomes</span></div>
+    <p style="margin-top:6px">Design de sobrancelhas e micropigmentação · Sete Lagoas, Belo Horizonte e região</p>
+  </div>
+  <div>
+    <a href="https://www.instagram.com/studiobarbaragomes/" target="_blank" rel="noopener" style="color:var(--rose-deep);text-decoration:none">@studiobarbaragomes</a>
+    <p style="margin-top:6px">© <span id="year">2026</span> Bárbara Gomes</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://w.app/fptahn" target="_blank" rel="noopener" data-wa="Olá, Bárbara! Vim pelo site e gostaria de solicitar um orçamento." aria-label="Solicitar orçamento no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+(function(){
+  /* Número do WhatsApp com DDI e DDD, só dígitos */
+  var WHATSAPP_NUMBER = "5531998085453";
+  var WHATSAPP_URL = "https://w.app/fptahn";
+
+  /* Links de WhatsApp com mensagem pronta (com fallback se o número estiver vazio) */
+  var waLinks = document.querySelectorAll('[data-wa]');
+  for (var i = 0; i < waLinks.length; i++) {
+    var el = waLinks[i];
+    el.href = WHATSAPP_NUMBER
+      ? "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(el.getAttribute('data-wa'))
+      : WHATSAPP_URL;
+    el.target = "_blank";
+    el.rel = "noopener";
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Cabeçalho e barra de progresso (rAF com passive scroll) */
+  var header = document.getElementById('top');
+  var progress = document.getElementById('progress');
+  var ticking = false;
+  function onScroll(){
+    var max = (document.documentElement.scrollHeight || document.body.scrollHeight) - window.innerHeight;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    if (header) header.classList.toggle('scrolled', y > 40);
+    ticking = false;
+  }
+  function requestScroll(){
+    if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(onScroll); }
+  }
+  window.addEventListener('scroll', requestScroll, {passive: true});
+  window.addEventListener('resize', requestScroll);
+  onScroll();
+
+  /* Revelação ao rolar (fallback: mostra tudo se não houver IntersectionObserver) */
+  var revealEls = document.querySelectorAll('.reveal:not(.in)');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+    for (var r = 0; r < revealEls.length; r++) io.observe(revealEls[r]);
+  } else {
+    for (var s = 0; s < revealEls.length; s++) revealEls[s].classList.add('in');
+  }
+
+  /* Filtro de resultados */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  for (var f = 0; f < filterBtns.length; f++) {
+    filterBtns[f].addEventListener('click', function(){
+      var btn = this;
+      var filter = btn.getAttribute('data-filter');
+      for (var k = 0; k < filterBtns.length; k++) {
+        var on = filterBtns[k] === btn;
+        filterBtns[k].classList.toggle('active', on);
+        filterBtns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      var items = document.querySelectorAll('.result');
+      for (var j = 0; j < items.length; j++) {
+        items[j].classList.toggle('hide', filter !== 'all' && items[j].getAttribute('data-cat') !== filter);
+      }
+    });
+  }
+
+  /* Vídeo do processo: só toca se estiver visível e o usuário não pediu movimento reduzido */
+  var video = document.getElementById('techVideo');
+  if (video) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      video.removeAttribute('loop');
+      video.pause();
+    } else {
+      var vio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function(){}); }
+          else video.pause();
+        });
+      }, {threshold: .25});
+      vio.observe(video);
+    }
+  }
+
+  /* Inclinação 3D suave da foto do Hero (só mouse fino e tela ampla) */
+  var heroFrame = document.getElementById('heroFrame');
+  if (heroFrame && window.matchMedia && matchMedia('(pointer:fine) and (min-width: 901px)').matches && !reduceMotion) {
+    var heroSec = document.getElementById('hero');
+    heroSec.addEventListener('mousemove', function(e){
+      var r = heroFrame.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      heroFrame.style.transform = 'rotateX(' + (-y*6) + 'deg) rotateY(' + (x*8) + 'deg)';
+    });
+    heroSec.addEventListener('mouseleave', function(){ heroFrame.style.transform = ''; });
+  }
+
+  /* Cenas 3D e fundo em shader: só rodam se Three.js carregou e há WebGL */
+  function hasWebGL(){
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
+  }
+  function startScenes(){
+    if (typeof THREE === 'undefined' || reduceMotion || !hasWebGL()) {
+      var hide = ['scene','aboutScene'];
+      for (var h = 0; h < hide.length; h++) { var n = document.getElementById(hide[h]); if (n) n.style.display = 'none'; }
+      return;
+    }
+    initShaderBg();
+    initHeroScene();
+    initAboutScene();
+  }
+
+  function initShaderBg(){
+    var FRAG = [
+      'precision mediump float;',
+      'uniform float uTime;',
+      'uniform vec2 uRes;',
+      'uniform vec2 uMouse;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float noise(vec2 p){',
+      '  vec2 i = floor(p); vec2 f = fract(p);',
+      '  f = f * f * (3.0 - 2.0 * f);',
+      '  float a = hash(i), b = hash(i + vec2(1.0, 0.0)), c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));',
+      '  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);',
+      '}',
+      'float fbm(vec2 p){',
+      '  float v = 0.0; float a = 0.5;',
+      '  for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.02; a *= 0.5; }',
+      '  return v;',
+      '}',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / uRes;',
+      '  vec2 p = (uv - 0.5) * vec2(uRes.x / uRes.y, 1.0);',
+      '  float t = uTime * 0.05;',
+      '  vec2 q = vec2(fbm(p * 1.3 + t), fbm(p * 1.3 + vec2(5.2, 1.3) - t));',
+      '  vec2 r = vec2(fbm(p + 1.7 * q + vec2(1.7, 9.2) + 0.15 * t), fbm(p + 1.7 * q + vec2(8.3, 2.8) - 0.12 * t));',
+      '  float f = fbm(p + 2.2 * r);',
+      '  vec3 c1 = vec3(0.99, 0.93, 0.95);',
+      '  vec3 c2 = vec3(0.96, 0.72, 0.79);',
+      '  vec3 c3 = vec3(0.83, 0.42, 0.52);',
+      '  vec3 col = mix(c1, c2, smoothstep(0.2, 0.7, f));',
+      '  col = mix(col, c3, smoothstep(0.5, 0.95, f) * 0.5 * (0.5 + 0.5 * r.x));',
+      '  float sheen = pow(abs(sin(f * 6.283 + q.x * 3.0 + uTime * 0.12)), 10.0);',
+      '  col += vec3(0.98, 0.8, 0.9) * sheen * 0.22;',
+      '  vec2 m = (uMouse - 0.5) * vec2(uRes.x / uRes.y, 1.0);',
+      '  float g = exp(-length(p - m) * 2.6);',
+      '  col += vec3(1.0, 0.82, 0.88) * g * 0.2;',
+      '  col *= 1.0 - 0.1 * length(uv - 0.5);',
+      '  col += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.012;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+
+    var c = document.createElement('canvas');
+    c.id = 'bgShader';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas: c, antialias: false}); }
+    catch (err) { c.parentNode.removeChild(c); return; }
+    var mobile = window.innerWidth < 720;
+    var pixelRatio = mobile ? 0.6 : Math.min(window.devicePixelRatio || 1, 1);
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setClearColor(0xFFFDFD, 1);
+    renderer.autoClear = false;
+
+    var uniforms = {
+      uTime: {value: 0},
+      uRes: {value: new THREE.Vector2(1, 1)},
+      uMouse: {value: new THREE.Vector2(0.5, 0.5)}
+    };
+    var bgScene = new THREE.Scene();
+    var orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      uniforms: uniforms, depthWrite: false, depthTest: false,
+      vertexShader: 'void main(){ gl_Position = vec4(position, 1.0); }',
+      fragmentShader: FRAG
+    })));
+
+    /* Pérolas flutuando por cima do fundo */
+    var pearlScene = new THREE.Scene();
+    pearlScene.add(new THREE.AmbientLight(0xffffff, 1));
+    var key = new THREE.DirectionalLight(0xffffff, 0.9);
+    key.position.set(4, 6, 8);
+    pearlScene.add(key);
+    var persp = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    persp.position.z = 14;
+    var pearlMat = new THREE.MeshStandardMaterial({color: 0xF7D3DC, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.55});
+    var pearls = [];
+    var count = mobile ? 5 : 10;
+    for (var i = 0; i < count; i++) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(0.25 + Math.random()*0.45, 24, 24), pearlMat);
+      m.position.set((Math.random()-.5)*26, (Math.random()-.5)*12, -Math.random()*6);
+      m.userData = {vy: 0.004 + Math.random()*0.006, ph: Math.random()*6.28};
+      pearlScene.add(m);
+      pearls.push(m);
+    }
+
+    function resize(){
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      var pr = renderer.getPixelRatio();
+      uniforms.uRes.value.set(w * pr, h * pr);
+      persp.aspect = w / h;
+      persp.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var tx = 0.5, ty = 0.5, mx = 0.5, my = 0.5;
+    if (window.matchMedia('(pointer:fine)').matches) {
+      window.addEventListener('mousemove', function(e){ tx = e.clientX / window.innerWidth; ty = 1 - e.clientY / window.innerHeight; }, {passive: true});
+    }
+    var running = !document.hidden;
+    document.addEventListener('visibilitychange', function(){ running = !document.hidden; });
+
+    var start = Date.now();
+    (function frame(){
+      requestAnimationFrame(frame);
+      if (!running) return;
+      var t = (Date.now() - start) / 1000;
+      uniforms.uTime.value = t;
+      mx += (tx - mx) * 0.04;
+      my += (ty - my) * 0.04;
+      uniforms.uMouse.value.set(mx, my);
+      for (var p = 0; p < pearls.length; p++) {
+        var u = pearls[p].userData;
+        pearls[p].position.y += u.vy;
+        if (pearls[p].position.y > 6.5) pearls[p].position.y = -6.5;
+        pearls[p].position.x += Math.sin(t * 0.3 + u.ph) * 0.003;
+        pearls[p].rotation.y += 0.004;
+      }
+      renderer.clear();
+      renderer.render(bgScene, orthoCam);
+      renderer.clearDepth();
+      persp.position.y = -(window.pageYOffset || 0) * 0.0025;
+      renderer.render(pearlScene, persp);
+    })();
+  }
+
+  /* Cena 3D atrás da foto da especialista */
+  function initAboutScene(){
+    var canvas = document.getElementById('aboutScene');
+    if (!canvas) return;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true}); }
+    catch (err) { canvas.style.display = 'none'; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+    var scene = new THREE.Scene();
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    var key = new THREE.DirectionalLight(0xffffff, 1.0);
+    key.position.set(3, 4, 5);
+    scene.add(key);
+    var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.z = 9;
+    var group = new THREE.Group();
+    scene.add(group);
+    var pearlMat = new THREE.MeshStandardMaterial({color: 0xF3C3CF, roughness: .25, metalness: .05, transparent: true, opacity: .6});
+    var ringMat = new THREE.MeshStandardMaterial({color: 0xD9A0AE, roughness: .35, metalness: .6, transparent: true, opacity: .55});
+    var rings = [];
+    [[2.6, -0.6, 0.4, 0.8, 0.3], [3.3, 0.5, -0.8, -0.6, 0.9]].forEach(function(a){
+      var r = new THREE.Mesh(new THREE.TorusGeometry(a[0], 0.03, 16, 140), ringMat);
+      r.position.set(a[1], a[2], -1.5);
+      r.rotation.set(a[3], a[4], 0);
+      group.add(r);
+      rings.push(r);
+    });
+    var pearls = [];
+    for (var i = 0; i < 6; i++) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(0.18 + Math.random()*0.22, 24, 24), pearlMat);
+      m.position.set((Math.random()-.5)*6, (Math.random()-.5)*5, (Math.random()-.5)*2);
+      m.userData = {b: m.position.y, s: 0.3 + Math.random()*0.4, p: Math.random()*6.28};
+      group.add(m);
+      pearls.push(m);
+    }
+    function resize(){
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    var visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(canvas);
+    }
+    var start = Date.now();
+    (function frame(){
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      var t = (Date.now() - start) / 1000;
+      for (var r = 0; r < rings.length; r++) rings[r].rotation.z += 0.002 * (r + 1);
+      for (var p = 0; p < pearls.length; p++) {
+        var u = pearls[p].userData;
+        pearls[p].position.y = u.b + Math.sin(t * u.s + u.p) * 0.25;
+      }
+      group.rotation.y = Math.sin(t * 0.2) * 0.15;
+      renderer.render(scene, camera);
+    })();
+  }
+
+  /* Cena 3D discreta no fundo do Hero */
+  function initHeroScene(){
+    var canvas = document.getElementById('scene');
+    var hero = document.getElementById('hero');
+    if (!canvas || !hero) return;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true}); }
+    catch (err) { canvas.style.display = 'none'; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new THREE.Scene();
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    var key = new THREE.DirectionalLight(0xffffff, 1.0);
+    key.position.set(4, 5, 6);
+    scene.add(key);
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.z = 10;
+
+    var mobile = window.innerWidth < 720;
+    var count = mobile ? 4 : 8;
+    var pearlMat = new THREE.MeshStandardMaterial({color: 0xF3C3CF, roughness: .25, metalness: .05, transparent: true, opacity: .55});
+    var ringMat = new THREE.MeshStandardMaterial({color: 0xD9A0AE, roughness: .35, metalness: .6, transparent: true, opacity: .5});
+    var group = new THREE.Group();
+    scene.add(group);
+    var pearls = [];
+    for (var i = 0; i < count; i++) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(.22 + Math.random()*.3, 24, 24), pearlMat);
+      m.position.set((Math.random()-.5)*12, (Math.random()-.5)*6, (Math.random()-.5)*3);
+      m.userData = {baseY: m.position.y, s: .3 + Math.random()*.4, p: Math.random()*6.28};
+      group.add(m);
+      pearls.push(m);
+    }
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(2.8, .03, 16, 140), ringMat);
+    ring.position.set(-3.2, -1.5, -2);
+    ring.rotation.set(1.1, .3, 0);
+    group.add(ring);
+
+    function resize(){
+      var w = hero.clientWidth, h = hero.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var tx = 0, ty = 0, mx = 0, my = 0, visible = true;
+    if (window.matchMedia('(pointer:fine)').matches) {
+      window.addEventListener('mousemove', function(e){ tx = e.clientX / window.innerWidth - .5; ty = e.clientY / window.innerHeight - .5; }, {passive: true});
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(hero);
+    }
+    var start = Date.now();
+    (function frame(){
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      var t = (Date.now() - start) / 1000;
+      mx += (tx - mx) * .04;
+      my += (ty - my) * .04;
+      group.rotation.y = mx * .25;
+      group.rotation.x = my * .15;
+      for (var p = 0; p < pearls.length; p++) {
+        var u = pearls[p].userData;
+        pearls[p].position.y = u.baseY + Math.sin(t * u.s + u.p) * .25;
+      }
+      ring.rotation.z += .0015;
+      renderer.render(scene, camera);
+    })();
+  }
+
+  /* Espera o Three.js (com defer) antes de iniciar as cenas */
+  if (typeof THREE !== 'undefined') startScenes();
+  else window.addEventListener('load', startScenes);
+})();
+</script>
+</body>
+</html>
