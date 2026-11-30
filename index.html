@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Design de sobrancelhas e micropigmentação com visagismo e mapeamento facial. Sete Lagoas, Belo Horizonte e região.">
 <meta name="theme-color" content="#FFFDFD">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <meta name="format-detection" content="telephone=no">
 <title>Bárbara Gomes — Design de Sobrancelhas &amp; Micropigmentação</title>
 <link rel="icon" href="barbara-frente.jpg" type="image/jpeg">
@@ -14,6 +16,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <style>
 :root{
+  color-scheme:light only;
   --bg:#FFFDFD; --blush:#FFF6F8; --rose-light:#FCE8EE;
   --quartz:#E89BAE; --rose:#D46A84; --rose-deep:#B84A67;
   --ink:#3A262D; --ink-soft:#6E5A62; --line:#EAD3DA;
@@ -23,7 +26,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:#FFFDFD;color-scheme:light only;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;min-height:100vh;min-height:100dvh}
 img,video,canvas{max-width:100%;display:block}
 a{color:inherit}
@@ -715,10 +718,11 @@ noscript .reveal{opacity:1}
       window.addEventListener('mousemove', function(e){ tx = e.clientX / window.innerWidth; ty = 1 - e.clientY / window.innerHeight; }, {passive: true});
     }
     var running = !document.hidden;
-    document.addEventListener('visibilitychange', function(){ running = !document.hidden; });
+    document.addEventListener('visibilitychange', function(){ if (!dead) running = !document.hidden; });
 
-    var start = Date.now();
+    var start = Date.now(), checked = false, dead = false;
     (function frame(){
+      if (dead) return;
       requestAnimationFrame(frame);
       if (!running) return;
       var t = (Date.now() - start) / 1000;
@@ -735,6 +739,14 @@ noscript .reveal{opacity:1}
       }
       renderer.clear();
       renderer.render(bgScene, orthoCam);
+      if (!checked) {
+        checked = true;
+        try {
+          var gl = renderer.getContext(), px = new Uint8Array(4);
+          gl.readPixels(Math.floor(gl.drawingBufferWidth/2), Math.floor(gl.drawingBufferHeight/2), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          if (px[0] + px[1] + px[2] < 300) { running = false; dead = true; c.parentNode.removeChild(c); return; }
+        } catch (e) {}
+      }
       renderer.clearDepth();
       persp.position.y = -(window.pageYOffset || 0) * 0.0025;
       renderer.render(pearlScene, persp);
